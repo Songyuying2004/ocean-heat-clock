@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b343c">
+  <meta name="description" content="2000—2025 年全球海表温度异常互动故事地图：逐月变化、全球趋势、十年差值与区域对照。">
+  <title>海洋热压力的全球时钟｜分析版故事地图</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/leaflet.js"></script>
+  <script defer src="data/world-land.js"></script>
+  <script defer src="data/story-data.js"></script>
+  <script defer src="data/analysis.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#story">跳转到故事</a>
+  <header class="site-head">
+    <a class="logo" href="#top"><span class="logo-disc">◌</span> OCEAN <i>/</i> CLOCK</a>
+    <nav><a href="#story">探索地图</a><a href="#method">数据与方法</a></nav>
+    <span class="header-meta">现代地图学 · 故事地图</span>
+  </header>
+  <div id="progress" class="progress"></div>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">AN INTERACTIVE OCEAN ATLAS <span>／ 2000—2025</span></p>
+        <h1>海洋热压力的<br><em>全球时钟</em></h1>
+        <p class="hero-sub">从一个月到两个十年：海面在哪里偏暖，<br>又在哪里反复升温？</p>
+        <a class="start" href="#story">开始探索 <span>↘</span></a>
+      </div>
+      <div class="hero-bottom"><span>NOAA OISST v2.1 · 海表温度异常</span><span>向下滚动开启故事 ↓</span></div>
+    </section>
+    <section class="story" id="story">
+      <div class="narrative">
+        <article class="chapter" data-view="intro" id="chapter-intro">
+          <div class="chapter-content">
+            <p class="step">01 / 06 · 每片海的常态</p>
+            <h2>偏暖，是相对<em>哪里？</em></h2>
+            <p>先看同一海域在 1991—2020 年的历年同月平均海温，再看所选月份比它高或低多少。例如常年 7 月是 26°C，今年 7 月是 28°C，异常就是 <strong>+2°C</strong>。橙红代表偏暖，蓝色代表偏冷。</p>
+            <p>拖动月份或播放，观察异常怎样移动。这里比较的是<strong>相对当地季节常态</strong>的偏离，不是海水的绝对温度。</p>
+            <button class="chapter-action" data-action="intro" type="button">查看全球逐月地图 ↗</button>
+          </div>
+        </article>
+        <article class="chapter" data-view="cycle" id="chapter-cycle">
+          <div class="chapter-content">
+            <p class="step">02 / 06 · 一年之内</p>
+            <h2>热的节奏，<br><em>有自己的时区。</em></h2>
+            <p>选择任意年份按月播放。北大西洋、赤道太平洋与澳大利亚周边，并不总在同一月份偏暖。</p>
+            <p>切到“采样点”可以读取附近网格的当月数值；连续色彩图更适合观察空间形态。点击海域还能查看邻近采样点的逐月曲线。</p>
+            <button class="chapter-action" data-action="cycle" type="button">聚焦北大西洋 ↗</button>
+          </div>
+        </article>
+        <article class="chapter" data-view="trend" id="chapter-trend">
+          <div class="chapter-content">
+            <p class="step">03 / 06 · 全球趋势</p>
+            <h2>把月份连起来，<br>曲线<em>走向哪里？</em></h2>
+            <p>右侧曲线把每个月的有效海域样本网格按面积加权，再汇成年度平均异常。年际起伏仍在，但 <strong>2016—2025 年比 2000—2009 年平均高 <span data-figure="global">约 0.35°C</span></strong>。</p>
+            <p>这是观察期内的海表增暖信号。点击曲线中的年份，地图会切到该年 7 月；单个月份可能冷暖交错，这张图也不能单独解释增暖的成因。</p>
+            <button class="chapter-action" data-action="trend" type="button">查看全球年度曲线 ↗</button>
+          </div>
+        </article>
+        <article class="chapter" data-view="difference" id="chapter-difference">
+          <div class="chapter-content">
+            <p class="step">04 / 06 · 哪里变化更大</p>
+            <h2>同样的十年，<br>海域的答案<em>不同。</em></h2>
+            <p>右侧地图逐格计算 <strong>2016—2025 年减去 2000—2009 年</strong>的平均异常。橙红色表示后十年更暖，蓝色表示更冷；它回答的是一段时期的变化，不是某个月的热度排名。</p>
+            <p>在本图可比的海域样本中，按面积加权约 <strong><span data-figure="warming-share">89.1%</span></strong> 的区域后十年更暖；幅度并不均匀。无色部分包括陆地与可比月份不足的网格。</p>
+            <button class="chapter-action" data-action="difference" type="button">查看十年差值地图 ↗</button>
+          </div>
+        </article>
+        <article class="chapter" data-view="region" id="chapter-region">
+          <div class="chapter-content">
+            <p class="step">05 / 06 · 海域对照</p>
+            <h2>放大之后，<br>看见<em>不同的节奏。</em></h2>
+            <p>同样按两个十年比较：地中海约 <strong><span data-figure="mediterranean">+0.76°C</span></strong>，北大西洋约 <strong><span data-figure="north_atlantic">+0.39°C</span></strong>，赤道中东太平洋约 <strong><span data-figure="equatorial_pacific">+0.20°C</span></strong>。这些是本图框选海域的平均，不代表整个大洋。</p>
+            <p>点击地图上方的区域按钮，对照各地 2000—2025 年逐年曲线。不同海域都可能有强烈的年际波动。</p>
+            <button class="chapter-action" data-action="region" type="button">比较三个海域 ↗</button>
+          </div>
+        </article>
+        <article class="chapter" data-view="repeat" id="chapter-repeat">
+          <div class="chapter-content">
+            <p class="step">06 / 06 · 年复一年</p>
+            <h2>同一片海，<br>是否<em>反复亮起？</em></h2>
+            <p>本图另设一个描述性规则：某网格一年中至少有 <strong>3 个月比同期常态高 ≥1°C</strong>，就记为一个明显偏暖年。地图颜色表示所选时期内，这样的年份所占比例。</p>
+            <p>切换时期观察重复出现的位置。<strong>它不是海洋热浪事件次数</strong>；正式海洋热浪需要用逐日数据和连续天数判定。</p>
+            <button class="chapter-action" data-action="repeat" type="button">查看重复偏暖地图 ↗</button>
+          </div>
+        </article>
+      </div>
+      <div class="visual">
+        <div id="map" role="application" aria-label="全球海表温度异常交互地图"></div>
+        <div class="map-heading">
+          <div><span class="signal"></span><span id="place-name">全球海域</span><strong id="current-time">2020 年 1 月</strong></div>
+          <button id="reset-map" title="返回全球" type="button">◎ <span>全球</span></button>
+        </div>
+        <div class="map-note" id="map-note">NOAA OISST v2.1 · 相对 1991—2020 同月均值</div>
+        <div class="analysis-panel" id="analysis-panel" hidden>
+          <p class="inspector-label" id="analysis-kicker">GLOBAL / ANNUAL</p>
+          <div class="analysis-title"><h3 id="analysis-title">全球海域 · 年均异常</h3><strong id="analysis-change">+0.35°C</strong></div>
+          <div class="region-tabs" id="region-tabs" hidden role="group" aria-label="选择海域">
+            <button data-region="mediterranean" type="button">地中海</button>
+            <button data-region="north_atlantic" type="button">北大西洋</button>
+            <button data-region="equatorial_pacific" type="button">赤道中东太平洋</button>
+          </div>
+          <canvas id="analysis-chart" width="620" height="240" tabindex="0" role="img" aria-label="2000—2025 年年度平均海表温度异常曲线，点击选择年份"></canvas>
+          <div class="analysis-years"><span>2000</span><span>2005</span><span>2010</span><span>2015</span><span>2020</span><span>2025</span></div>
+          <p class="analysis-caption" id="analysis-caption">按海域样本网格面积加权；点击曲线选年份，地图切至该年 7 月。</p>
+        </div>
+        <div class="map-control">
+          <div class="control-top">
+            <div class="tab-bar" role="group" aria-label="地图模式">
+              <button id="monthly-tab" class="selected" type="button">逐月异常</button>
+              <button id="difference-tab" type="button">十年差值</button>
+              <button id="repeat-tab" type="button">重复偏暖</button>
+            </div>
+            <div class="tab-bar" id="layer-tabs" role="group" aria-label="显示方式">
+              <button id="raster-tab" class="selected" type="button">连续色彩图</button>
+              <button id="point-tab" type="button">采样点</button>
+            </div>
+          </div>
+          <div id="monthly-controls">
+            <div class="timeline-line">
+              <button id="play" type="button" aria-label="播放月份">▶</button>
+              <button id="previous" type="button" aria-label="上个月">‹</button>
+              <input id="month" type="range" min="0" max="311" value="240" aria-label="月份">
+              <button id="next" type="button" aria-label="下个月">›</button>
+              <select id="year" aria-label="选择年份"></select>
+            </div>
+            <div class="legend-row"><span>偏冷</span><div class="ramp sst"></div><span>偏暖</span></div>
+            <div class="ticks"><span>−3°C</span><span>−1</span><span>0</span><span>+1</span><span>+3°C</span></div>
+            <p class="metric" id="monthly-metric"></p>
+          </div>
+          <div id="difference-controls" hidden>
+            <p class="period-label">2016—2025 年平均 − 2000—2009 年平均</p>
+            <div class="legend-row"><span>变冷</span><div class="ramp difference"></div><span>变暖</span></div>
+            <div class="ticks"><span>≤−2°C</span><span>−1</span><span>0</span><span>+1</span><span>≥+2°C</span></div>
+            <p class="metric">相同日历月份分别比较；色阶在两端截断，空白表示陆地或数据不足。</p>
+          </div>
+          <div id="repeat-controls" hidden>
+            <div class="periods" role="group" aria-label="比较时期">
+              <button data-period="0" type="button">2000—09</button>
+              <button data-period="1" type="button">2010—19</button>
+              <button data-period="2" type="button">2020—25</button>
+              <button data-period="3" class="selected" type="button">全期</button>
+            </div>
+            <div class="legend-row"><span>0%</span><div class="ramp recurrence"></div><span>100%</span></div>
+            <p class="metric" id="repeat-metric"></p>
+          </div>
+        </div>
+        <aside class="inspector" id="inspector" hidden>
+          <button id="close-inspector" class="close" aria-label="关闭曲线" type="button">×</button>
+          <p class="inspector-label">LOCAL TIME SIGNATURE</p>
+          <h3 id="inspect-name">邻近海域的温度节奏</h3>
+          <p id="inspect-coordinate"></p>
+          <canvas id="sparkline" width="420" height="116" role="img" aria-label="所选位置 2000—2025 年逐月海表温度异常曲线"></canvas>
+          <div class="inspector-footer"><span id="inspect-value"></span><span>虚线为 0°C 基线</span></div>
+        </aside>
+        <div class="attribution">数据 NOAA / PSL · 陆地 Natural Earth · 地图 Leaflet</div>
+      </div>
+    </section>
+    <section class="end">
+      <span class="eyebrow">THE CLOCK KEEPS TURNING</span>
+      <h2>海洋的时钟，<br><em>在每片海里走得不同。</em></h2>
+      <p>全球曲线向上，局部地图却并不均匀。十年差值回答哪里变化更明显，年度曲线揭示各海域如何起伏；重复偏暖图则提醒我们关注同一海域的多次出现。</p>
+      <a href="#story">回到地图 ↗</a>
+    </section>
+    <section class="method" id="method">
+      <div class="method-heading"><p class="eyebrow">DATA / METHODS / LIMITS</p><h2>数据与方法</h2></div>
+      <div class="method-list">
+        <div><span>01 · 数据</span><p><a href="https://www.ncei.noaa.gov/products/optimum-interpolation-sst" target="_blank" rel="noopener">NOAA OISST v2.1</a> 的 <a href="https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html" target="_blank" rel="noopener">PSL 月均数据</a>。从原始 0.25° 网格每隔 4 格抽取一个中心值，得到约 1° 海域样本；页面展示 2000 年 1 月至 2025 年 12 月。</p></div>
+        <div><span>02 · 异常</span><p>每格的月均海表温度减去本格 1991—2020 年同一日历月份的平均值，单位 °C。固定基准期便于比较不同年份，但它不是海洋热含量指标。</p></div>
+        <div><span>03 · 全球与区域</span><p>每月用纬度余弦近似网格面积，对当月有效海域样本加权平均；12 个月等权汇成年度值。全球曲线是本作业取样数据的估计，不是 NOAA 官方全球指数。区域采用图示经纬度矩形中的有效海域；海冰边缘的有效网格范围可能随月份变化。</p></div>
+        <div><span>04 · 十年差值</span><p>比较 2000—2009 与 2016—2025 两个等长时段。每格先比较同一日历月的十年平均，再把可比月份平均；每段每个可比月份至少有 8 年有效值，且每格至少有 10 个可比月份。图中的 89.1% 以可比样本网格的纬度余弦权重为分母，不是 NOAA 官方全球海洋面积比例。两端色阶截断在 ±2°C。</p></div>
+        <div><span>05 · 重复偏暖</span><p>一年中至少 3 个月异常 ≥ +1°C，就记为一次“明显偏暖年”；着色为所选时期内满足条件的年份比例。三个分段分别为 10、10、6 年，比例便于比较，但短段更受个别年份影响。这不是正式的海洋热浪识别。</p></div>
+        <div><span>06 · 阅读边界</span><p>差值地图描述相对固定基准期的变化，不能单独判定原因或生态后果；正式海洋热浪需要逐日数据与持续时间条件。全球和区域值来自约 1° 取样网格，近岸与海冰边缘尤其需要谨慎。点击地图使用最近约 6° 的采样点曲线。</p></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>OCEAN / CLOCK</span><span>现代地图学 · 互联网地图课程作业</span><a href="#top">返回顶部 ↑</a></footer>
+</body>
+</html>
