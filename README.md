@@ -1,6 +1,6 @@
-# 海洋热压力的全球时钟：分析版
+# 海洋热压力的全球时钟
 
-现代地图学互联网地图课程作业。此目录是新版本，原版 `海洋热压力的全球时钟` 未覆盖。双击 `index.html` 可打开；地图、数据与 Leaflet 库均在本地，无需在线底图。
+现代地图学互联网地图课程作业。
 
 ## 故事与交互
 
@@ -27,6 +27,6 @@
 
 - `index.html`、`style.css`、`app.js`：离线页面。
 - `data/a-*.png`、`data/recur-*.png`：原版 312 张逐月图与重复偏暖图；`data/decade-difference.png` 是分析版新增差值图。
-- `data/analysis.js`：年度曲线、区域范围及统计数值；`data/metadata.json`：原版数据说明。
-- `build_data.py` 从 NOAA PSL 获取并生成原版数据；`build_analysis.py` 读取同一批 `source-cache/oisst-monthly-*-sampled.npy` 文件生成分析图和数值。原始缓存较大，未打包；复现时需 Python 的 requests、numpy、Pillow，并先运行 `build_data.py` 下载缓存，再运行 `build_analysis.py`。
+- `data/analysis.js`：年度曲线、区域范围及统计数值；`data/metadata.json`：数据说明。
+- `build_data.py` 从 NOAA PSL 获取并生成数据；`build_analysis.py` 读取同一批 `source-cache/oisst-monthly-*-sampled.npy` 文件生成分析图和数值。原始缓存较大，未打包；复现时需 Python 的 requests、numpy、Pillow，并先运行 `build_data.py` 下载缓存，再运行 `build_analysis.py`。
 - 陆地来自 Natural Earth；Leaflet 许可见 `vendor/LEAFLET-LICENSE`。
